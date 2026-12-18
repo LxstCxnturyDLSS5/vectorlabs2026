@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Harold Darku</title>
+  <meta name="description" content="About Harold Darku and the design of this machine learning portfolio.">
+  <meta name="author" content="Harold Darku">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/hd.svg">
+  <link rel="preload" href="assets/Inter-400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
+</head>
+<body class="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="HD. Harold Darku home">HD<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.4 14.9A9 9 0 0 1 9.1 3.6 9 9 0 1 0 20.4 14.9Z"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap bio">
+      <header>
+        <p class="eyebrow">About</p>
+        <h1>Harold Darku</h1>
+        <p class="lead">I’m a computer engineering student interested in what a phone or laptop can do on its own.</p>
+      </header>
+      <div class="essay">
+        <h2>Why the browser?</h2>
+        <p>I wanted someone to be able to open a link, draw a number and see a prediction without installing anything.</p>
+        <p>That shaped the <a href="digits.html">handwriting project</a>. The model trains in Python, but the browser does the prediction. All it needs is a grid of 64 numbers and the weights from training.</p>
+        <h2>What can you see inside a model?</h2>
+        <p>When a <a href="summariser.html">summariser</a> picks a sentence, I want to see what came before and after it. When a model fails to learn, I want to know which step went wrong. That’s why the summary links back to its source text and the <a href="descent.html">training demo</a> lets you advance one step at a time.</p>
+        <h2>Using this site</h2>
+        <p>The projects run on your device. The demos don’t send your notes or sketches to a server. You can use the keyboard to edit a digit, read the chart data as text and pause the rotating plot. The site remembers your theme when local storage is available.</p>
+        <p>Explore the <a href="https://github.com/LxstCxnturyDLSS5/My-portfolio-/blob/main/research/train.py">training script</a> or browse the <a href="https://github.com/LxstCxnturyDLSS5/My-portfolio-">full project on GitHub</a>.</p>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Harold Darku</span>
+      <a href="about.html">About</a>
+      <a class="inline" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<span class="sr"> repository (opens in a new tab)</span></a>
+    </div>
+  </footer>
+</body>
+</html>

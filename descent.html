@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient descent — Harold Darku</title>
+  <meta name="description" content="Fit a sine wave to 64 observations. Change the learning rate to see when the model improves and when it overshoots.">
+  <meta name="author" content="Harold Darku">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/hd.svg">
+  <link rel="preload" href="assets/Inter-400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
+  <script src="loss.js" defer></script>
+  <script src="descent.js" defer></script>
+</head>
+<body class="descent">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="HD. Harold Darku home">HD<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects" aria-current="location">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.4 14.9A9 9 0 0 1 9.1 3.6 9 9 0 1 0 20.4 14.9Z"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap lab">
+      <header class="lab-heading">
+        <div>
+          <p class="eyebrow">Optimisation</p>
+          <h1>Gradient descent</h1>
+          <p class="sub">Fit a sine wave to 64 observations. Change the learning rate to see when the model improves and when it overshoots.</p>
+        </div>
+        <a class="inline source" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-/blob/main/loss.js" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>View source<span class="sr"> on GitHub (opens in a new tab)</span></a>
+      </header>
+      <noscript>Enable JavaScript to use the demo. The method is explained below.</noscript>
+      <div class="bench">
+        <section class="input-panel parameters" aria-labelledby="training-title">
+          <h2 id="training-title">Training controls</h2>
+          <div class="slider-line"><label for="rate">Learning rate</label><span id="rate-value">0.065</span></div>
+          <input type="range" id="rate" min="0.005" max="0.30" step="0.005" value="0.065" aria-describedby="guidance">
+          <p class="meta" id="guidance">Try 0.065 for a steady fit, then reset and compare it with 0.250.</p>
+          <div class="actions">
+            <button type="button" class="button primary" id="run">Run training</button>
+            <button type="button" class="button outline" id="step">One step</button>
+            <button type="button" class="subtle" id="reset">Reset</button>
+          </div>
+          <dl class="metrics">
+            <div><dt>Step</dt><dd id="steps">0</dd></div>
+            <div><dt>Mean squared error</dt><dd id="mse">–</dd></div>
+            <div><dt>Amplitude</dt><dd id="amplitude">0.3000</dd></div>
+            <div><dt>Angular frequency</dt><dd id="frequency">1.0800</dd></div>
+          </dl>
+          <p id="progress" class="meta" role="status" aria-atomic="true">Ready to train.</p>
+        </section>
+        <section class="output-panel charts" aria-labelledby="fit-heading">
+          <div class="panel-top">
+            <h2 id="fit-heading">Model fit</h2>
+            <div class="legend"><span>Target</span><span>Model</span></div>
+          </div>
+          <canvas width="840" height="340" id="curve" role="img" aria-label="The model curve and target observations" aria-describedby="chart-description"></canvas>
+          <h2>Training error</h2>
+          <canvas width="840" height="220" id="history" role="img" aria-label="Change in mean squared error over training" aria-describedby="chart-description"></canvas>
+          <p class="sr" id="chart-description"></p>
+          <details id="readings">
+            <summary>View chart data</summary>
+            <label for="series">Data series</label>
+            <select id="series">
+              <option value="fit">Model fit</option>
+              <option value="error">Training error</option>
+            </select>
+            <div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable chart values">
+              <table id="data"><caption class="sr">Values from the chart</caption><thead></thead><tbody></tbody></table>
+            </div>
+          </details>
+        </section>
+      </div>
+      <details class="notes">
+        <summary>How it works</summary>
+        <p>The target is y = 1.1 sin(1.35x). The model starts at y = 0.3 sin(1.08x). It learns two parameters, amplitude and angular frequency, by reducing the average squared gap between its curve and the observations.</p>
+        <p>At each step, the model subtracts the gradient of that error multiplied by the learning rate. Tiny steps take longer. Large steps can jump across the minimum and keep oscillating. The run stops at an error below 0.000001 or after 200 steps.</p>
+        <p>The <a href="index.html">rotating plot on the homepage</a> shows the error across pairs of parameter values. Lower regions represent better fits.</p>
+      </details>
+      <a class="more" href="index.html#projects">All projects</a>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Harold Darku</span>
+      <a href="about.html">About</a>
+      <a class="inline" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<span class="sr"> repository (opens in a new tab)</span></a>
+    </div>
+  </footer>
+</body>
+</html>

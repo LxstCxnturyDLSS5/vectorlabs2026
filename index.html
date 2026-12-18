@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harold Darku — Computer Engineering &amp; Machine Learning</title>
+  <meta name="description" content="Harold Darku’s portfolio of interactive machine learning projects. Try handwriting recognition, summarise notes and train a model in your browser.">
+  <meta name="author" content="Harold Darku">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/hd.svg">
+  <link rel="preload" href="assets/Inter-400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
+  <script src="loss.js" defer></script>
+  <script src="assets/digits-model.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body class="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="HD. Harold Darku home">HD<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.4 14.9A9 9 0 0 1 9.1 3.6 9 9 0 1 0 20.4 14.9Z"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">Computer Engineering Student</p>
+        <h1 id="name">Harold Darku</h1>
+        <p class="lead">I build machine learning tools that run in your browser, from handwriting recognition to text analysis.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects</a>
+          <a class="button outline" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<span class="sr"> repository (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <figure class="surface">
+        <canvas id="surface" width="960" height="640" role="img" aria-label="A three-dimensional plot of model error. The lowest point occurs at amplitude 1.1 and angular frequency 1.35.">The smallest error occurs at amplitude 1.1 and angular frequency 1.35.</canvas>
+        <figcaption>
+          <button class="rotate" type="button" aria-label="Pause rotation" hidden><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play" d="M6 4v16l13-8z"/></svg></button>
+          <a href="descent.html">Loss landscape<span class="sr"> — explore gradient descent</span></a>
+          <label class="sr" for="angle">Rotate the loss landscape in degrees</label>
+          <input type="range" id="angle" min="0" max="360" value="32" step="1" title="Rotate the plot" hidden>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <h2 id="projects-title">Selected projects</h2>
+      <div class="gallery">
+        <a class="project" href="digits.html" aria-labelledby="name-digits" aria-describedby="intro-digits">
+          <div class="preview digits-preview">
+            <canvas id="digits-preview" width="700" height="360" aria-hidden="true"></canvas>
+          </div>
+          <h3 id="name-digits">Digit recognition</h3>
+          <p id="intro-digits">Draw a digit and see how a neural network ranks all ten possibilities.</p>
+        </a>
+        <a class="project" href="summariser.html" aria-labelledby="name-summariser" aria-describedby="intro-summariser">
+          <div class="preview summariser-preview">
+            <canvas id="summariser-preview" width="700" height="360" aria-hidden="true"></canvas>
+          </div>
+          <h3 id="name-summariser">Text summariser</h3>
+          <p id="intro-summariser">Find the key sentences in a passage and check them against the original.</p>
+        </a>
+        <a class="project" href="descent.html" aria-labelledby="name-descent" aria-describedby="intro-descent">
+          <div class="preview descent-preview">
+            <canvas id="descent-preview" width="700" height="360" aria-hidden="true"></canvas>
+          </div>
+          <h3 id="name-descent">Gradient descent</h3>
+          <p id="intro-descent">Train a model to fit a signal and see what happens when it learns too fast.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Harold Darku</span>
+      <a href="about.html">About</a>
+      <a class="inline" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<span class="sr"> repository (opens in a new tab)</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text summariser — Harold Darku</title>
+  <meta name="description" content="Paste an article or a set of notes. TextRank selects key sentences and keeps them in the order you wrote them.">
+  <meta name="author" content="Harold Darku">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/hd.svg">
+  <link rel="preload" href="assets/Inter-400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
+  <script src="textrank.js" defer></script>
+  <script src="summariser.js" defer></script>
+</head>
+<body class="summariser">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="HD. Harold Darku home">HD<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects" aria-current="location">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.4 14.9A9 9 0 0 1 9.1 3.6 9 9 0 1 0 20.4 14.9Z"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap lab">
+      <header class="lab-heading">
+        <div>
+          <p class="eyebrow">Natural language processing</p>
+          <h1>Text summariser</h1>
+          <p class="sub">Paste an article or a set of notes. TextRank selects key sentences and keeps them in the order you wrote them.</p>
+        </div>
+        <a class="inline source" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-/blob/main/textrank.js" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>View source<span class="sr"> on GitHub (opens in a new tab)</span></a>
+      </header>
+      <noscript>Enable JavaScript to use the demo. The method is explained below.</noscript>
+      <div class="bench">
+        <form class="input-panel" id="summary-form" novalidate>
+          <div class="panel-top">
+            <label for="passage">Original text</label>
+            <button type="button" class="subtle" id="load-example">Use example</button>
+          </div>
+          <textarea id="passage" required maxlength="20000" rows="8" aria-describedby="limits counter problem" placeholder="Paste at least two sentences here…"></textarea>
+          <div class="under"><span id="limits">2–200 sentences</span><span id="counter">0 / 20,000</span></div>
+          <label for="length">Summary length</label>
+          <select id="length">
+            <option value="1">1 sentence</option>
+            <option value="2" selected>2 sentences</option>
+            <option value="3">3 sentences</option>
+            <option value="4">4 sentences</option>
+            <option value="5">5 sentences</option>
+          </select>
+          <p class="problem" id="problem" role="alert"></p>
+          <div class="actions">
+            <button class="button primary" type="submit">Summarise</button>
+            <button class="subtle" id="clear" type="button">Clear</button>
+          </div>
+        </form>
+        <section class="output-panel" aria-labelledby="summary-heading">
+          <div class="panel-top">
+            <h2 id="summary-heading">Summary</h2>
+            <button class="subtle inline" type="button" id="copy" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>Copy</button>
+          </div>
+          <p id="summary" class="placeholder" tabindex="-1">Your summary will appear here. Text is processed on this device.</p>
+          <p class="meta" id="stats" role="status"></p>
+          <p class="meta" id="copy-status" role="status"></p>
+          <details id="in-context" hidden>
+            <summary>Show sentences in the original</summary>
+            <p id="context"></p>
+          </details>
+        </section>
+      </div>
+      <details class="notes">
+        <summary>How it works</summary>
+        <p>The algorithm compares sentences using the words they share. Sentences become nodes in a graph, with stronger connections between similar sentences. Each sentence passes some of its score to its neighbours. A sentence gains importance when other high-scoring sentences point to it.</p>
+        <p>This version uses English stop words, TF–IDF weights and cosine similarity. If scores tie, earlier sentences take priority. The summary always leaves out at least one sentence and skips repeats. The selection can miss context, so check the highlighted sentences.</p>
+        <p>Based on Rada Mihalcea and Paul Tarau’s <a href="https://aclanthology.org/W04-3252/">TextRank</a> (2004).</p>
+      </details>
+      <a class="more" href="index.html#projects">All projects</a>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Harold Darku</span>
+      <a href="about.html">About</a>
+      <a class="inline" href="https://github.com/LxstCxnturyDLSS5/My-portfolio-" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.94-1.36-3.94-1.36-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.05 1.79 2.74 1.27 3.4.97.11-.76.41-1.28.75-1.58-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .99-.32 3.21 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg>GitHub<span class="sr"> repository (opens in a new tab)</span></a>
+    </div>
+  </footer>
+</body>
+</html>
